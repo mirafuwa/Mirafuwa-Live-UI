@@ -12,6 +12,11 @@ import { ENGINE_VERSION, PACK_FORMAT, COMPONENT_API, compareVersions, isVersion,
 
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
+/** 旧内置包 id 到新 id 的兼容映射：已有配置或数据仍写旧 id 时自动解析到新包。 */
+export const PACK_ID_ALIASES = {
+  'trm-swiss': 'mirafuwa-swiss',
+};
+
 /**
  * 旧格式升级到新格式：键是旧的 format，函数返回升一级后的 manifest。
  * 改 pack.json 结构时，把 PACK_FORMAT.current 加一，并在这里补一条。
@@ -147,8 +152,21 @@ export function listPackIds() {
   return listPackEntries().map((entry) => entry.id);
 }
 
+export function resolvePackId(id) {
+  if (typeof id !== 'string') return id;
+  if (listPackEntries().some((entry) => entry.id === id)) return id;
+  return PACK_ID_ALIASES[id] ?? id;
+}
+
+export function legacyPackIdsFor(id) {
+  return Object.entries(PACK_ID_ALIASES)
+    .filter(([, target]) => target === id)
+    .map(([legacy]) => legacy);
+}
+
 export function findPackEntry(id) {
-  return listPackEntries().find((entry) => entry.id === id) ?? null;
+  const resolved = resolvePackId(id);
+  return listPackEntries().find((entry) => entry.id === resolved) ?? null;
 }
 
 /** 修订号取包内文件的最后修改时间：文件没变，修订号就不变，画面不必重建。 */
@@ -166,38 +184,41 @@ function revisionOf(dir) {
 }
 
 /** 读取一个包。无论是否可用都返回结果，问题写在 issues 里。dir 省略时按 id 查找。 */
-export function loadPack(id, dir = findPackEntry(id)?.dir) {
-  if (!dir) return { id, usable: false, issues: [issue('error', 'pack.notFound', { id })] };
+export function loadPack(id, dir) {
+  const entry = dir ? null : findPackEntry(id);
+  const resolvedId = entry ? entry.id : id;
+  const resolvedDir = dir ?? entry?.dir;
+  if (!resolvedDir) return { id: resolvedId, usable: false, issues: [issue('error', 'pack.notFound', { id })] };
   const exists = (file) => {
-    const full = path.join(dir, file);
-    return inside(dir, full) && fs.existsSync(full);
+    const full = path.join(resolvedDir, file);
+    return inside(resolvedDir, full) && fs.existsSync(full);
   };
   let raw;
   try {
-    raw = readJson(path.join(dir, 'pack.json'));
+    raw = readJson(path.join(resolvedDir, 'pack.json'));
   } catch (err) {
-    return { id, usable: false, issues: [issue('error', 'pack.unreadable', { message: err.message })] };
+    return { id: resolvedId, usable: false, issues: [issue('error', 'pack.unreadable', { message: err.message })] };
   }
   const compatibility = checkCompatibility(raw);
   const manifest = compatibility.some((i) => i.level === 'error') ? raw : migrateManifest(raw);
-  const issues = [...compatibility, ...validateManifest(manifest, { folder: id, exists })];
+  const issues = [...compatibility, ...validateManifest(manifest, { folder: resolvedId, exists })];
 
   let defaults = {};
   if (typeof manifest.content === 'string' && exists(manifest.content)) {
     try {
-      defaults = readJson(path.join(dir, manifest.content));
+      defaults = readJson(path.join(resolvedDir, manifest.content));
     } catch (err) {
       issues.push(issue('error', 'pack.unreadable', { message: `${manifest.content}: ${err.message}` }));
     }
   }
   const usable = !issues.some((i) => i.level === 'error');
   return {
-    id,
+    id: resolvedId,
     usable,
     issues,
-    revision: revisionOf(dir),
-    builtin: inside(PATHS.packs, dir),
-    base: `/packs/${encodeURIComponent(id)}/`,
+    revision: revisionOf(resolvedDir),
+    builtin: inside(PATHS.packs, resolvedDir),
+    base: `/packs/${encodeURIComponent(resolvedId)}/`,
     manifest: usable ? normalize(manifest) : manifest,
     defaults,
   };

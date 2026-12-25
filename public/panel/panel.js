@@ -1,4 +1,4 @@
-// 控制面板：TRM UI 式的侧栏外壳，五个页面（直播、内容、预设、界面库、设置）
+// 控制面板：Mirafuwa UI 式的侧栏外壳，五个页面（直播、内容、预设、界面库、设置）
 //
 // 数据流：服务端通过 /events 推送完整状态 → 这里更新 store → 当前页面 update(ctx)。
 // 文字改动先放在草稿里，点“更新到直播”才发给服务端；状态切换点一下立即生效。
@@ -45,7 +45,17 @@ const store = {
 // 侧栏展开与否只是这个浏览器里的偏好，存不下也不影响使用
 function readPref(key, fallback) {
   try {
-    const value = localStorage.getItem(`trm-live:${key}`);
+    const nextKey = `mirafuwa-live:${key}`;
+    let value = localStorage.getItem(nextKey);
+    if (value === null) {
+      const legacyKey = `trm-live:${key}`;
+      const legacy = localStorage.getItem(legacyKey);
+      if (legacy !== null) {
+        localStorage.setItem(nextKey, legacy);
+        localStorage.removeItem(legacyKey);
+        value = legacy;
+      }
+    }
     return value === null ? fallback : JSON.parse(value);
   } catch {
     return fallback;
@@ -53,7 +63,7 @@ function readPref(key, fallback) {
 }
 function writePref(key, value) {
   try {
-    localStorage.setItem(`trm-live:${key}`, JSON.stringify(value));
+    localStorage.setItem(`mirafuwa-live:${key}`, JSON.stringify(value));
   } catch {
     // 忽略：隐私模式等情况下存不了
   }
@@ -369,7 +379,7 @@ async function onState(next) {
   const languageChanged = previous?.config.language !== next.config.language;
   if (languageChanged) {
     await setLanguage(next.config.language);
-    document.title = 'TRM Live UI';
+    document.title = 'Mirafuwa Live UI';
   }
 
   const packKey = next.pack ? `${next.pack.id}:${next.pack.revision}` : null;

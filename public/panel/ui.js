@@ -1,5 +1,5 @@
-// 控制面板的组件，照 TRM UI 的同名组件做成不依赖框架的版本（样式在 panel.css）。
-// 每个函数返回一个元素；尺寸、间距、状态与 TRM UI 保持一致，改动时两边对照着改。
+// 控制面板的组件，照 Mirafuwa UI 的同名组件做成不依赖框架的版本（样式在 panel.css）。
+// 每个函数返回一个元素；尺寸、间距、状态与 Mirafuwa UI 保持一致，改动时两边对照着改。
 import { icon } from './icons.js';
 import { t } from '../core/i18n.js';
 

@@ -7,6 +7,7 @@ import { readJson, writeJson, isObject } from './store.js';
 import { DATA_FORMAT, ENGINE_VERSION } from './version.js';
 import { migrateData, cleanGroup } from './content.js';
 import { AppError } from './errors.js';
+import { legacyPackIdsFor } from './packs.js';
 
 const INVALID_NAME = /[\\/:*?"<>|]/;
 
@@ -19,17 +20,21 @@ function presetFile(packId, name) {
 }
 
 export function listPresets(packId) {
-  const dir = presetDir(packId);
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir)
-    .filter((file) => file.endsWith('.json'))
-    .map((file) => file.slice(0, -'.json'.length))
-    .sort((a, b) => a.localeCompare(b));
+  const names = new Set();
+  for (const id of [packId, ...legacyPackIdsFor(packId)]) {
+    const dir = presetDir(id);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (file.endsWith('.json')) names.add(file.slice(0, -'.json'.length));
+    }
+  }
+  return [...names].sort((a, b) => a.localeCompare(b));
 }
 
 export function loadPreset(pack, name) {
-  const file = presetFile(pack.id, name);
-  if (!fs.existsSync(file)) throw new AppError('preset.notFound', { name }, 404);
+  const candidates = [pack.id, ...legacyPackIdsFor(pack.id)].map((id) => presetFile(id, name));
+  const file = candidates.find((candidate) => fs.existsSync(candidate));
+  if (!file) throw new AppError('preset.notFound', { name }, 404);
   const { regions, screens } = migrateData(readJson(file), pack.manifest);
   return { regions: regions ?? {}, screens: screens ?? {} };
 }
@@ -46,5 +51,7 @@ export function savePreset(pack, name, input) {
 }
 
 export function removePreset(packId, name) {
-  fs.rmSync(presetFile(packId, name), { force: true });
+  for (const id of [packId, ...legacyPackIdsFor(packId)]) {
+    fs.rmSync(presetFile(id, name), { force: true });
+  }
 }

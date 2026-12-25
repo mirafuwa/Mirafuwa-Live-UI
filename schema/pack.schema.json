@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Turing-Mirror/TRM-Live-UI/schema/pack.schema.json",
-  "title": "TRM Live UI pack",
-  "description": "pack.json of a TRM Live UI pack (format 1). The server checks the same rules in server/packs.js.",
+  "$id": "https://github.com/mirafuwa/Mirafuwa-Live-UI/schema/pack.schema.json",
+  "title": "Mirafuwa Live UI pack",
+  "description": "pack.json of a Mirafuwa Live UI pack (format 1). The server checks the same rules in server/packs.js.",
   "type": "object",
   "required": [
     "format",
@@ -32,11 +32,11 @@
     },
     "madeWith": {
       "$ref": "#/$defs/version",
-      "description": "TRM Live UI version the pack was made with."
+      "description": "Mirafuwa Live UI version the pack was made with."
     },
     "requires": {
       "$ref": "#/$defs/version",
-      "description": "Lowest TRM Live UI version that can use the pack."
+      "description": "Lowest Mirafuwa Live UI version that can use the pack."
     },
     "componentApi": {
       "type": "integer",

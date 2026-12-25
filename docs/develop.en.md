@@ -1,4 +1,4 @@
-# TRM Live UI Developer Guide
+# Mirafuwa Live UI Developer Guide
 
 [中文](develop.zh-CN.md) | English | [日本語](develop.ja.md)
 
@@ -75,7 +75,7 @@ The full definition is in `schema/pack.schema.json`. Add `"$schema": "../../sche
 | `format` | Yes | Structure version of pack.json, currently 1 |
 | `id` | Yes | Lowercase letters, digits and hyphens. Must match the folder name |
 | `version` | Yes | Version of this pack, x.y.z |
-| `madeWith` | Yes | TRM Live UI version used to make the pack. The library shows it as "Made with vX" |
+| `madeWith` | Yes | Mirafuwa Live UI version used to make the pack. The library shows it as "Made with vX" |
 | `requires` | No | Lowest program version that can use the pack |
 | `componentApi` | Recommended with components | Component API version the components need, currently 1 |
 | `name`, `description` | name is required | Text, either a string or one string per language |
@@ -262,8 +262,8 @@ The structure of the full state:
 ```json
 {
   "engine": { "version": "1.0.0", "packFormat": 1, "dataFormat": 1 },
-  "config": { "language": "zh-CN", "activePack": "trm-swiss" },
-  "pack": { "id": "trm-swiss", "base": "/packs/trm-swiss/", "revision": 0, "issues": [], "manifest": {} },
+  "config": { "language": "zh-CN", "activePack": "mirafuwa-swiss" },
+  "pack": { "id": "mirafuwa-swiss", "base": "/packs/mirafuwa-swiss/", "revision": 0, "issues": [], "manifest": {} },
   "fallbackFrom": null,
   "content": { "scene": "live", "regions": {}, "screens": {} }
 }
@@ -272,7 +272,7 @@ The structure of the full state:
 ## Conventions
 
 - All panel text lives in the language files in `public/i18n/`. Code reads it with `t('key')` and never hardcodes it. Add new text in all three languages at once.
-- The panel follows TRM UI. The sidebar shell, page heads, blocks, groups and controls in `public/panel/ui.js` and `public/panel/panel.css` are framework-free versions of the TRM UI components of the same names. Build new panel UI from these components and the design tokens. Do not add new styles or color literals. When unsure, open TRM UI and match it.
+- The panel follows Mirafuwa UI. The sidebar shell, page heads, blocks, groups and controls in `public/panel/ui.js` and `public/panel/panel.css` are framework-free versions of the Mirafuwa UI components of the same names. Build new panel UI from these components and the design tokens. Do not add new styles or color literals. When unsure, open Mirafuwa UI and match it.
 - The overlay's look belongs in the UI pack. `public/overlay/overlay.css` holds only the skeleton.
 - The server uses no third-party dependencies.
 - Comments explain why, not what the code already says.

@@ -2,11 +2,13 @@
 //
 // 读取时：旧结构先迁移，再叠在包的默认内容上，包新增的字段自动有默认值。
 // 内容的形状：{ scene, regions: { 区域 id: {...} }, screens: { 状态 id: {...} } }
+import fs from 'node:fs';
 import path from 'node:path';
 import { PATHS } from './paths.js';
 import { readJson, writeJson, deepMerge, isObject } from './store.js';
 import { DATA_FORMAT } from './version.js';
 import { AppError } from './errors.js';
+import { legacyPackIdsFor } from './packs.js';
 
 /**
  * 旧数据升级：键是旧的 format，函数返回升一级后的数据。
@@ -39,6 +41,16 @@ export function migrateData(data, manifest) {
 const contentFile = (packId) => path.join(PATHS.content, `${packId}.json`);
 const sceneIds = (manifest) => manifest.scenes.items.map((scene) => scene.id);
 
+function findContentFile(packId) {
+  const primary = contentFile(packId);
+  if (fs.existsSync(primary)) return primary;
+  for (const legacyId of legacyPackIdsFor(packId)) {
+    const legacy = contentFile(legacyId);
+    if (fs.existsSync(legacy)) return legacy;
+  }
+  return primary;
+}
+
 function validScene(manifest, scene) {
   const ids = sceneIds(manifest);
   return ids.includes(scene) ? scene : ids[0] ?? null;
@@ -58,7 +70,7 @@ function cleanGroup(group) {
 }
 
 export function readContent(pack) {
-  const stored = readJson(contentFile(pack.id), {});
+  const stored = readJson(findContentFile(pack.id), {});
   const merged = deepMerge(
     { scene: null, regions: {}, screens: {}, ...pack.defaults },
     migrateData(stored, pack.manifest),

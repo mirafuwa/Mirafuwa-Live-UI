@@ -25,7 +25,7 @@ import { getConfig, updateConfig } from './config.js';
 import { saveContent, setScene } from './content.js';
 import { listPresets, loadPreset, savePreset, removePreset } from './presets.js';
 import { buildState, broadcast, addClient, listPacks, getPack, forgetPacks, resolveActivePack } from './state.js';
-import { listPackIds, findPackEntry } from './packs.js';
+import { listPackIds, findPackEntry, resolvePackId } from './packs.js';
 import { listLocales } from './locales.js';
 import { exportPack, inspectPack, importPack, removePack } from './packio.js';
 
@@ -147,6 +147,7 @@ const routes = [
   ['PUT', /^\/api\/config$/, async (req) => {
     const patch = await readBody(req);
     if (patch.activePack !== undefined) {
+      patch.activePack = resolvePackId(patch.activePack);
       if (!listPackIds().includes(patch.activePack)) throw new AppError('pack.notFound', { id: patch.activePack }, 404);
       const pack = getPack(patch.activePack);
       if (!pack.usable) throw new AppError('pack.unusable', { id: patch.activePack });

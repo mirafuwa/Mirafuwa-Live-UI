@@ -1,8 +1,8 @@
-# TRM-Live-UI
+# Mirafuwa-Live-UI
 
 中文 | [English](README_en.md) | [日本語](README_ja.md)
 
-Project TRM 的直播界面，放进 OBS 使用。可以在控制面板里实时修改文字，切换开播前、稍后回来、即将下播等状态，保存预设，并在界面库里切换不同风格的 UI 包。
+Mirafuwa 的直播界面，放进 OBS 使用。可以在控制面板里实时修改文字，切换开播前、稍后回来、即将下播等状态，保存预设，并在界面库里切换不同风格的 UI 包。
 
 ## 开始使用
 

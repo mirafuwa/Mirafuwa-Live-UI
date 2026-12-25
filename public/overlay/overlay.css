@@ -2,7 +2,7 @@
    外观（颜色、字号、间距、动画）由各 UI 包的样式决定，见 packs/<id>/style.css。 */
 
 :root {
-  /* 动效令牌，取自 TRM UI */
+  /* 动效令牌，取自 Mirafuwa UI */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-nav: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);

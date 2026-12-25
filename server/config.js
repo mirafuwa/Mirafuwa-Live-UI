@@ -2,11 +2,17 @@
 import { PATHS } from './paths.js';
 import { readJson, writeJson, deepMerge } from './store.js';
 import { AppError } from './errors.js';
+import { resolvePackId } from './packs.js';
 
 const defaults = readJson(PATHS.defaultConfig);
 
 export function getConfig() {
-  return deepMerge(defaults, readJson(PATHS.userConfig, {}));
+  const merged = deepMerge(defaults, readJson(PATHS.userConfig, {}));
+  return {
+    ...merged,
+    defaultPack: resolvePackId(merged.defaultPack),
+    activePack: resolvePackId(merged.activePack),
+  };
 }
 
 /** 控制面板可以改的设置，以及各自的检查。 */

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCompatibility, validateManifest, loadPack, listPackIds } from '../server/packs.js';
+import { checkCompatibility, validateManifest, loadPack, listPackIds, resolvePackId, findPackEntry, legacyPackIdsFor } from '../server/packs.js';
+import { resolveActivePack } from '../server/state.js';
 import { ENGINE_VERSION, PACK_FORMAT } from '../server/version.js';
 
 const minimal = () => ({
@@ -67,4 +68,19 @@ test('自带的每个 UI 包都能用', () => {
 test('需要更新组件接口的包不能用', () => {
   const issues = checkCompatibility({ ...minimal(), componentApi: 999 });
   assert.deepEqual(codes(issues), ['pack.componentApiTooNew']);
+});
+
+test('旧默认包 id（trm-swiss）兼容映射到 mirafuwa-swiss', () => {
+  assert.equal(resolvePackId('trm-swiss'), 'mirafuwa-swiss');
+  assert.deepEqual(legacyPackIdsFor('mirafuwa-swiss'), ['trm-swiss']);
+  const entry = findPackEntry('trm-swiss');
+  assert.ok(entry);
+  assert.equal(entry.id, 'mirafuwa-swiss');
+  const pack = loadPack('trm-swiss');
+  assert.ok(pack.usable, JSON.stringify(pack.issues));
+  assert.equal(pack.id, 'mirafuwa-swiss');
+  assert.equal(pack.base, '/packs/mirafuwa-swiss/');
+  const active = resolveActivePack();
+  assert.equal(active.pack?.id, 'mirafuwa-swiss');
+  assert.equal(active.fallbackFrom, null);
 });

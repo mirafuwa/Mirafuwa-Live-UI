@@ -5,10 +5,10 @@
     "ja-JP": "日本語"
   },
   "server": {
-    "started": "TRM Live UI v{version} を起動しました",
+    "started": "Mirafuwa Live UI v{version} を起動しました",
     "overlay": "配信画面（OBS に追加）",
     "panel": "コントロールパネル",
-    "portInUse": "ポート {port} は使用中です。起動中の別の TRM Live UI を閉じるか、data/config.json で別のポートを指定してください。",
+    "portInUse": "ポート {port} は使用中です。起動中の別の Mirafuwa Live UI を閉じるか、data/config.json で別のポートを指定してください。",
     "noPack": "使える UI パックがありません。packs フォルダを確認してください。",
     "fallback": "UI パック「{wanted}」は使えないため、「{used}」を使います。",
     "migrated": "古いデータを {file} に移しました"
@@ -80,7 +80,7 @@
     "replace": "上書き"
   },
   "packs": {
-    "madeWith": "TRM Live UI v{version} で作成",
+    "madeWith": "Mirafuwa Live UI v{version} で作成",
     "active": "使用中",
     "use": "使う",
     "confirmUse": "「{name}」に切り替えますか？",
@@ -102,7 +102,7 @@
     "listNote": "使用中のパックが先頭に表示されます",
     "empty": "UI パックはまだありません",
     "confirmUseBody": "配信画面がすぐにこの UI に変わります。",
-    "importBody": "バージョン v{version}、TRM Live UI v{madeWith} で作成。",
+    "importBody": "バージョン v{version}、Mirafuwa Live UI v{madeWith} で作成。",
     "removeBody": "data/backups に移されます。内容とプリセットは残ります。"
   },
   "banner": {
@@ -184,9 +184,9 @@
       "idMismatch": "pack.json の id「{id}」がフォルダ名「{folder}」と一致しません。",
       "duplicateId": "id「{id}」が重複しています。",
       "fileMissing": "ファイル {file} が見つかりません。",
-      "formatTooNew": "この UI パックの形式（{format}）は対応している形式（{supported}）より新しいため、先に TRM Live UI を更新してください。",
+      "formatTooNew": "この UI パックの形式（{format}）は対応している形式（{supported}）より新しいため、先に Mirafuwa Live UI を更新してください。",
       "formatTooOld": "この UI パックの形式（{format}）は古すぎます。対応している最も古い形式は {supported} です。",
-      "requiresEngine": "この UI パックには TRM Live UI v{required} 以降が必要です。現在は v{engine} です。",
+      "requiresEngine": "この UI パックには Mirafuwa Live UI v{required} 以降が必要です。現在は v{engine} です。",
       "madeWithNewer": "この UI パックはより新しい v{madeWith} で作られています。現在は v{engine} のため、一部の表示が異なる場合があります。",
       "unreadable": "UI パックを読み込めません：{message}",
       "noneUsable": "使える UI パックがありません。",
@@ -199,7 +199,7 @@
       "builtinConflict": "「{id}」は内蔵の UI パックと同じ id のため読み込めません。pack.json の id を変更してください。",
       "notRemovable": "「{id}」は内蔵の UI パックのため削除できません。",
       "importUnusable": "UI パック「{id}」には問題があるため読み込めません。",
-      "componentApiTooNew": "この UI パックにはコンポーネント API v{required} が必要です。このプログラムは v{supported} に対応しています。先に TRM Live UI を更新してください。"
+      "componentApiTooNew": "この UI パックにはコンポーネント API v{required} が必要です。このプログラムは v{supported} に対応しています。先に Mirafuwa Live UI を更新してください。"
     },
     "zip": {
       "invalid": "ファイルが正しい zip ではないか、壊れています。",

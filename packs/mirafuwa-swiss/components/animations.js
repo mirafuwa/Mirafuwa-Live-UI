@@ -1,4 +1,4 @@
-// 图灵镜 · 瑞士 的等待画面动画。动效写在 ../style.css。
+// Mirafuwa · 瑞士 的等待画面动画。动效写在 ../style.css。
 export default function setup(api) {
   const { h, paletteColor } = api;
 

@@ -1,9 +1,13 @@
 {
-  "name": "trm-live-ui",
+  "name": "mirafuwa-live-ui",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "TRM Live UI",
+  "description": "Mirafuwa Live UI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mirafuwa/Mirafuwa-Live-UI.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=20"

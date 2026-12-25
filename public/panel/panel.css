@@ -1,4 +1,4 @@
-/* 控制面板。设计取自 TRM UI：令牌照抄 src/index.css，组件照抄 src/trm/components 里同名组件的
+/* 控制面板。设计取自 Mirafuwa UI：令牌照抄 src/index.css，组件照抄 src/mirafuwa/components 里同名组件的
    Tailwind 写法。颜色只用令牌；圆角只有 --r 与 --rs 两档；一屏最多一处实心强调色。 */
 
 :root {
@@ -99,7 +99,7 @@ button, select, label[for], input[type="checkbox"] { cursor: pointer; }
 }
 .icon { flex: none; }
 
-/* 滚动条不占位、默认不显示，与 TRM UI 一致 */
+/* 滚动条不占位、默认不显示，与 Mirafuwa UI 一致 */
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
 
@@ -283,7 +283,7 @@ button, select, label[for], input[type="checkbox"] { cursor: pointer; }
   inset: 0;
   overflow-y: auto;
 }
-/* 与 TRM UI 的 PagePad 一致：铺满内容区，只留左右边距，不限最大宽度 */
+/* 与 Mirafuwa UI 的 PagePad 一致：铺满内容区，只留左右边距，不限最大宽度 */
 .page-pad {
   padding: 0 30px 34px;
 }
@@ -744,7 +744,7 @@ button, select, label[for], input[type="checkbox"] { cursor: pointer; }
   gap: 8px;
 }
 
-/* ---- 动效（与 TRM UI 同名类一致） ---- */
+/* ---- 动效（与 Mirafuwa UI 同名类一致） ---- */
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }

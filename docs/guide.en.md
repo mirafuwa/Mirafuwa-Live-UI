@@ -1,4 +1,4 @@
-# TRM Live UI Guide
+# Mirafuwa Live UI Guide
 
 [中文](guide.zh-CN.md) | English | [日本語](guide.ja.md)
 

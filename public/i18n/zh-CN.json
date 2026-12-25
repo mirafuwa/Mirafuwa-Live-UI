@@ -5,10 +5,10 @@
     "ja-JP": "日本語"
   },
   "server": {
-    "started": "TRM Live UI v{version} 已启动",
+    "started": "Mirafuwa Live UI v{version} 已启动",
     "overlay": "直播画面（放进 OBS）",
     "panel": "控制面板",
-    "portInUse": "端口 {port} 已被占用。请先关闭另一个正在运行的 TRM Live UI，或在 data/config.json 里换一个端口。",
+    "portInUse": "端口 {port} 已被占用。请先关闭另一个正在运行的 Mirafuwa Live UI，或在 data/config.json 里换一个端口。",
     "noPack": "没有可以使用的 UI 包，请检查 packs 文件夹。",
     "fallback": "UI 包“{wanted}”无法使用，已改用“{used}”。",
     "migrated": "已把旧数据搬到 {file}"
@@ -80,7 +80,7 @@
     "replace": "覆盖"
   },
   "packs": {
-    "madeWith": "在 TRM Live UI v{version} 制作",
+    "madeWith": "在 Mirafuwa Live UI v{version} 制作",
     "active": "使用中",
     "use": "使用",
     "confirmUse": "改用“{name}”？",
@@ -102,7 +102,7 @@
     "listNote": "使用中的排在最前",
     "empty": "还没有 UI 包",
     "confirmUseBody": "直播画面会马上换成这套界面。",
-    "importBody": "版本 v{version}，在 TRM Live UI v{madeWith} 制作。",
+    "importBody": "版本 v{version}，在 Mirafuwa Live UI v{madeWith} 制作。",
     "removeBody": "它会被移到 data/backups，内容和预设保留。"
   },
   "banner": {
@@ -184,9 +184,9 @@
       "idMismatch": "pack.json 里的 id“{id}”和文件夹名“{folder}”不一致。",
       "duplicateId": "id“{id}”重复了。",
       "fileMissing": "找不到文件 {file}。",
-      "formatTooNew": "这个 UI 包的格式（{format}）比当前程序支持的（{supported}）新，请先更新 TRM Live UI。",
+      "formatTooNew": "这个 UI 包的格式（{format}）比当前程序支持的（{supported}）新，请先更新 Mirafuwa Live UI。",
       "formatTooOld": "这个 UI 包的格式（{format}）太旧，当前程序最低支持 {supported}。",
-      "requiresEngine": "这个 UI 包需要 TRM Live UI v{required} 或更新版本，当前是 v{engine}。",
+      "requiresEngine": "这个 UI 包需要 Mirafuwa Live UI v{required} 或更新版本，当前是 v{engine}。",
       "madeWithNewer": "这个 UI 包在更新的 v{madeWith} 制作，当前是 v{engine}，部分效果可能不一样。",
       "unreadable": "无法读取 UI 包：{message}",
       "noneUsable": "没有可以使用的 UI 包。",
@@ -199,7 +199,7 @@
       "builtinConflict": "“{id}”与程序自带的 UI 包同名，不能导入。请修改 pack.json 里的 id。",
       "notRemovable": "“{id}”是程序自带的 UI 包，不能删除。",
       "importUnusable": "UI 包“{id}”有问题，不能导入。",
-      "componentApiTooNew": "这个 UI 包需要组件接口 v{required}，当前程序支持 v{supported}，请先更新 TRM Live UI。"
+      "componentApiTooNew": "这个 UI 包需要组件接口 v{required}，当前程序支持 v{supported}，请先更新 Mirafuwa Live UI。"
     },
     "zip": {
       "invalid": "文件不是有效的 zip，或已损坏。",

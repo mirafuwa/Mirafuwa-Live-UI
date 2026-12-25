@@ -1,4 +1,4 @@
-# TRM Live UI 開発ガイド
+# Mirafuwa Live UI 開発ガイド
 
 [中文](develop.zh-CN.md) | [English](develop.en.md) | 日本語
 
@@ -75,7 +75,7 @@ packs/my-pack/
 | `format` | はい | pack.json の構造バージョン。現在は 1 |
 | `id` | はい | 小文字の英字、数字、ハイフン。フォルダ名と一致させます |
 | `version` | はい | このパック自身のバージョン（x.y.z） |
-| `madeWith` | はい | 作成に使った TRM Live UI のバージョン。ライブラリには「vX で作成」と表示されます |
+| `madeWith` | はい | 作成に使った Mirafuwa Live UI のバージョン。ライブラリには「vX で作成」と表示されます |
 | `requires` | いいえ | このパックを使える最も低いプログラムのバージョン |
 | `componentApi` | コンポーネントがある場合は推奨 | コンポーネントが必要とするコンポーネント API のバージョン。現在は 1 |
 | `name`、`description` | name は必須 | 文字列、または言語ごとの文字列 |
@@ -262,8 +262,8 @@ pack.json またはユーザーデータの構造を変えるときは、次の�
 ```json
 {
   "engine": { "version": "1.0.0", "packFormat": 1, "dataFormat": 1 },
-  "config": { "language": "zh-CN", "activePack": "trm-swiss" },
-  "pack": { "id": "trm-swiss", "base": "/packs/trm-swiss/", "revision": 0, "issues": [], "manifest": {} },
+  "config": { "language": "zh-CN", "activePack": "mirafuwa-swiss" },
+  "pack": { "id": "mirafuwa-swiss", "base": "/packs/mirafuwa-swiss/", "revision": 0, "issues": [], "manifest": {} },
   "fallbackFrom": null,
   "content": { "scene": "live", "regions": {}, "screens": {} }
 }
@@ -272,7 +272,7 @@ pack.json またはユーザーデータの構造を変えるときは、次の�
 ## 決まりごと
 
 - パネルに表示する文字はすべて `public/i18n/` の言語ファイルに置き、コードでは `t('key')` で取り出します。直接書き込みません。新しい文言は 3 つの言語に同時に追加します。
-- パネルは TRM UI に合わせて作ります。サイドバーの外枠、ページ見出し、節、グループ、各種コントロールは `public/panel/ui.js` と `public/panel/panel.css` にあり、TRM UI の同名コンポーネントをフレームワークなしで再現したものです。新しい画面はこれらのコンポーネントとデザイントークンで組み立て、独自のスタイルや色の値を直接書きません。迷ったときは TRM UI を開いて合わせます。
+- パネルは Mirafuwa UI に合わせて作ります。サイドバーの外枠、ページ見出し、節、グループ、各種コントロールは `public/panel/ui.js` と `public/panel/panel.css` にあり、Mirafuwa UI の同名コンポーネントをフレームワークなしで再現したものです。新しい画面はこれらのコンポーネントとデザイントークンで組み立て、独自のスタイルや色の値を直接書きません。迷ったときは Mirafuwa UI を開いて合わせます。
 - 配信画面の見た目は UI パックに書きます。`public/overlay/overlay.css` には骨組みだけを置きます。
 - サーバーではサードパーティの依存を使いません。
 - コメントには理由を書き、コードを読めばわかることは繰り返しません。

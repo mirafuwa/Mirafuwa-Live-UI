@@ -1,22 +1,22 @@
 {
   "$schema": "../../schema/pack.schema.json",
   "format": 1,
-  "id": "trm-swiss",
+  "id": "mirafuwa-swiss",
   "version": "1.0.0",
   "madeWith": "1.0.0",
   "requires": "1.0.0",
   "componentApi": 1,
   "name": {
-    "zh-CN": "TRM · 瑞士",
-    "en-US": "TRM · Swiss",
-    "ja-JP": "TRM・スイス"
+    "zh-CN": "Mirafuwa · 瑞士",
+    "en-US": "Mirafuwa · Swiss",
+    "ja-JP": "Mirafuwa・スイス"
   },
   "description": {
     "zh-CN": "简洁的瑞士扁平风格，浅色、圆角、带几何小动画。",
     "en-US": "A clean Swiss flat style with light colors, rounded corners and small geometric animations.",
     "ja-JP": "明るい色と角丸、小さな幾何学アニメーションを使った、すっきりしたスイス風フラットデザインです。"
   },
-  "author": "Project TRM",
+  "author": "Mirafuwa",
   "canvas": { "width": 1920, "height": 1080 },
   "fonts": [
     { "family": "Alibaba PuHuiTi", "weight": 300, "src": "fonts/Alibaba-PuHuiTi-Light.otf" },

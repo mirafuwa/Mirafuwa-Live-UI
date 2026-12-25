@@ -1,5 +1,5 @@
-// 线条图标，取自 TRM UI（src/trm/components/Icon.tsx）：24 格、跟随文字颜色、1.6 描边。
-// 新增图标从 TRM UI 的表里照抄路径，名字按图形起，不按用途起。
+// 线条图标，取自 Mirafuwa UI（src/mirafuwa/components/Icon.tsx）：24 格、跟随文字颜色、1.6 描边。
+// 新增图标从 Mirafuwa UI 的表里照抄路径，名字按图形起，不按用途起。
 const PATHS = {
   play: 'M8 5.5v13l10.5-6.5z',
   edit: 'M5 19h3.5L18.5 9 15 5.5 5 15.5zM13 7.5l3.5 3.5',

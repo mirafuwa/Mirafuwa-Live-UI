@@ -1,4 +1,4 @@
-# TRM Live UI 开发说明
+# Mirafuwa Live UI 开发说明
 
 中文 | [English](develop.en.md) | [日本語](develop.ja.md)
 
@@ -75,7 +75,7 @@ packs/my-pack/
 | `format` | 是 | pack.json 的结构版本，目前为 1 |
 | `id` | 是 | 小写字母、数字和连字符，必须与文件夹名一致 |
 | `version` | 是 | 这个包自己的版本，x.y.z |
-| `madeWith` | 是 | 制作时使用的 TRM Live UI 版本，界面库里显示为“在 vX 制作” |
+| `madeWith` | 是 | 制作时使用的 Mirafuwa Live UI 版本，界面库里显示为“在 vX 制作” |
 | `requires` | 否 | 能使用这个包的最低程序版本 |
 | `componentApi` | 带组件时建议填 | 组件需要的组件接口版本，目前为 1 |
 | `name`、`description` | name 必填 | 文字，可以是字符串，也可以按语言分开写 |
@@ -262,8 +262,8 @@ export default function setup(api) {
 ```json
 {
   "engine": { "version": "1.0.0", "packFormat": 1, "dataFormat": 1 },
-  "config": { "language": "zh-CN", "activePack": "trm-swiss" },
-  "pack": { "id": "trm-swiss", "base": "/packs/trm-swiss/", "revision": 0, "issues": [], "manifest": {} },
+  "config": { "language": "zh-CN", "activePack": "mirafuwa-swiss" },
+  "pack": { "id": "mirafuwa-swiss", "base": "/packs/mirafuwa-swiss/", "revision": 0, "issues": [], "manifest": {} },
   "fallbackFrom": null,
   "content": { "scene": "live", "regions": {}, "screens": {} }
 }
@@ -272,7 +272,7 @@ export default function setup(api) {
 ## 约定
 
 - 界面上的文字都放进 `public/i18n/` 的语言包，代码里用 `t('key')` 取用，不写死。新增文案时三种语言一起加。
-- 控制面板照 TRM UI 做：侧栏外壳、页头、小节、分组和各种控件都在 `public/panel/ui.js` 与 `public/panel/panel.css` 里，是 TRM UI 同名组件的无框架版本。新界面用这些组件和设计令牌搭，不另起样式，不写颜色字面量；拿不准时打开 TRM UI 对照。
+- 控制面板照 Mirafuwa UI 做：侧栏外壳、页头、小节、分组和各种控件都在 `public/panel/ui.js` 与 `public/panel/panel.css` 里，是 Mirafuwa UI 同名组件的无框架版本。新界面用这些组件和设计令牌搭，不另起样式，不写颜色字面量；拿不准时打开 Mirafuwa UI 对照。
 - 直播画面的外观写在 UI 包里，`public/overlay/overlay.css` 只放骨架。
 - 服务端不引入第三方依赖。
 - 注释写“为什么”，不复述代码。
